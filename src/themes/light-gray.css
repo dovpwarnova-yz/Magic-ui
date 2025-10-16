@@ -1,0 +1,7 @@
+/* Light Gray Theme Overrides */
+[data-theme="light-gray"] {
+    --orange: #FF9B3C;
+    --neon-green: #00CC99;
+    --gray: #8C92AC;
+    --light-gray: #E8EDF9;
+}

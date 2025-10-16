@@ -1,0 +1,75 @@
+/* Advanced GPU Motion 3D Buttons */
+.magic-btn {
+    background: var(--white);
+    border: 2.5px solid var(--orange);
+    border-radius: var(--border-radius-xl);
+    padding: 1.2rem 3.5rem;
+    color: var(--black);
+    font-weight: 600;
+    font-size: 1.08rem;
+    cursor: pointer;
+    position: relative;
+    overflow: visible;
+    transition: all var(--transition-medium);
+    box-shadow: var(--shadow-md),
+                inset 0 0 0 1px rgba(33, 209, 159, 0.2);
+    transform: translate3d(0, 0, 0);
+    will-change: transform, box-shadow;
+    margin: 0 1rem;
+}
+
+.magic-btn::before {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: var(--border-radius-xl);
+    background: linear-gradient(135deg, var(--orange), var(--neon-green));
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--transition-medium);
+    animation: gradientRotate 3s linear infinite;
+    background-size: 200% 200%;
+}
+
+.magic-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(33, 209, 159, 0.6), transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.7s ease, height 0.7s ease;
+}
+
+.magic-btn:hover {
+    transform: translate3d(0, -6px, 0) scale(1.03);
+    box-shadow: 
+        var(--shadow-xl),
+        0 0 0 4px rgba(33, 209, 159, 0.3),
+        inset 0 0 20px rgba(33, 209, 159, 0.15);
+    border-color: var(--neon-green);
+}
+
+.magic-btn:hover::before {
+    opacity: 0.2;
+}
+
+.magic-btn:hover::after {
+    width: 400px;
+    height: 400px;
+}
+
+.magic-btn:active {
+    transform: translate3d(0, -2px, 0) scale(0.97);
+    box-shadow: 
+        0 8px 24px rgba(255, 122, 0, 0.3),
+        0 0 0 2px rgba(33, 209, 159, 0.4);
+}
+
+/* Auto-selector compatibility */
+[class*="btn"], [class*="button"], [class*="action"] {
+    transition: all var(--transition-base);
+}

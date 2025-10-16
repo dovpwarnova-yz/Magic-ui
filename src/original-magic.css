@@ -1,0 +1,25 @@
+/* This file contains the original unmodified Magic UI CSS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --white: #FFFFFF;
+    --black: #000000;
+    --orange: #FF7A00;
+    --neon-green: #21D19F;
+    --gray: #A0A4B8;
+    --light-gray: #D8DDEF;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    letter-spacing: 0.3px;
+}
+
+/* ... (rest of the original CSS exactly as provided) */

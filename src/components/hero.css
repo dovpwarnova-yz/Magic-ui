@@ -1,0 +1,58 @@
+/* Hero Section */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 9rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -15%;
+    left: 50%;
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(33, 209, 159, 0.12), rgba(255, 122, 0, 0.08), transparent 65%);
+    transform: translate3d(-50%, 0, 0);
+    animation: cosmicPulse 10s ease-in-out infinite;
+    will-change: transform;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 5rem;
+    font-weight: 700;
+    margin-bottom: 1.8rem;
+    background: linear-gradient(135deg, var(--black), var(--orange), var(--neon-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -2.5px;
+    line-height: 1.1;
+}
+
+.hero p {
+    font-size: 1.45rem;
+    color: var(--gray);
+    margin-bottom: 3.5rem;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+/* Auto-selector compatibility */
+[class*="hero"], [class*="jumbotron"] {
+    position: relative;
+    overflow: hidden;
+}

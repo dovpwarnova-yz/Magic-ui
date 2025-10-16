@@ -1,0 +1,56 @@
+/* GPU Accelerated Animations - LOCKED */
+@keyframes liquidPopDown {
+    0% {
+        transform: translate3d(0, -100%, 0) scaleY(0.4);
+        opacity: 0;
+        filter: blur(14px);
+    }
+    65% {
+        transform: translate3d(0, 8px, 0) scaleY(1.04);
+    }
+    100% {
+        transform: translate3d(0, 0, 0) scaleY(1);
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes neonFlowParticles {
+    0%, 100% { 
+        transform: translateX(-20%) scaleX(0.8); 
+        opacity: 0.5; 
+    }
+    50% { 
+        transform: translateX(20%) scaleX(1.2); 
+        opacity: 1; 
+    }
+}
+
+@keyframes cosmicPulse {
+    0%, 100% { 
+        transform: translate3d(-50%, 0, 0) scale(1) rotate(0deg); 
+        opacity: 0.6; 
+    }
+    50% { 
+        transform: translate3d(-50%, 0, 0) scale(1.4) rotate(180deg); 
+        opacity: 0.9; 
+    }
+}
+
+@keyframes gradientRotate {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+/* Performance optimizations */
+.magic-gpu-accelerate {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    will-change: transform, opacity;
+}

@@ -1,0 +1,100 @@
+/* Reimagined 3D Cards */
+.liquid-card {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-radius: var(--border-radius-lg);
+    padding: 3.2rem;
+    border: 1px solid var(--light-gray);
+    box-shadow: var(--shadow-lg), var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: all var(--transition-medium);
+    transform: translate3d(0, 0, 0);
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
+}
+
+.liquid-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(135deg, var(--orange), var(--neon-green), var(--orange));
+    opacity: 0;
+    border-radius: var(--border-radius-lg);
+    z-index: -1;
+    background-size: 300% 300%;
+    animation: gradientShift 4s ease infinite;
+    transition: opacity var(--transition-medium);
+}
+
+.liquid-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(33, 209, 159, 0.03), rgba(255, 122, 0, 0.02));
+    opacity: 0;
+    transition: opacity var(--transition-medium);
+}
+
+.liquid-card:hover {
+    transform: translate3d(0, -16px, 20px) rotateX(2deg) rotateY(2deg);
+    box-shadow: 
+        var(--shadow-xl),
+        0 0 0 3px rgba(33, 209, 159, 0.3),
+        inset 0 0 40px rgba(33, 209, 159, 0.08);
+    border-color: var(--orange);
+}
+
+.liquid-card:hover::before {
+    opacity: 0.2;
+}
+
+.liquid-card:hover::after {
+    opacity: 1;
+}
+
+.feature-icon {
+    width: 75px;
+    height: 75px;
+    background: linear-gradient(135deg, var(--orange), var(--neon-green));
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    box-shadow: 
+        0 12px 32px rgba(255, 122, 0, 0.3),
+        0 0 20px rgba(33, 209, 159, 0.4);
+    transition: transform var(--transition-medium);
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+}
+
+.liquid-card:hover .feature-icon {
+    transform: translate3d(0, -8px, 0) scale(1.12) rotate(8deg);
+}
+
+.liquid-card h3 {
+    font-size: 1.75rem;
+    margin-bottom: 1.2rem;
+    color: var(--black);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.liquid-card p {
+    color: var(--gray);
+    line-height: 1.8;
+    font-size: 1.08rem;
+    font-weight: 400;
+}
+
+/* Auto-selector compatibility */
+[class*="card"], [class*="box"], [class*="panel"], [class*="container"] {
+    transition: all var(--transition-base);
+}

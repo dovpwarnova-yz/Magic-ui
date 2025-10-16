@@ -1,0 +1,7 @@
+/* Neon Theme Overrides */
+[data-theme="neon"] {
+    --orange: #FF2079;
+    --neon-green: #00F5FF;
+    --gray: #B0B8D9;
+    --light-gray: #C8CDEF;
+}
